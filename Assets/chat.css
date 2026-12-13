@@ -1,9 +1,601 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ------------------------------------------------------------------ */
+/* Основа                                                              */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --bg: #131211;
+    --surface: #1a1816;
+    --surface-2: #232120;
+    --line: #2b2823;
+    --line-soft: rgba(255, 255, 255, 0.05);
+    --text: #ece7df;
+    --muted: #948d83;
+    --accent: #b5834f;
+    --accent-hover: #c6935c;
+    --bubble-my: #7c5e3d;
+    --bubble-my-line: #97754c;
+    --danger: #e0776b;
+    --radius: 14px;
+    --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Шапка                                                               */
+/* ------------------------------------------------------------------ */
+
+#header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 18px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.brand-mark {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background-color: rgba(181, 131, 79, 0.14);
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+#header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+}
+
+#current-user-label {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.online-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60vw;
+}
+
+.online-label:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+}
+
+.online-label:not(:empty)::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #62b47c;
+}
+
+#logout-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background-color: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+#logout-btn:hover {
+    background-color: var(--surface-2);
+    border-color: #3a3530;
+    color: #e5c1b8;
+}
+
+/* ------------------------------------------------------------------ */
+/* Лента сообщений                                                     */
+/* ------------------------------------------------------------------ */
+
+#msg-container {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-anchor: none;
+    user-select: text;
+}
+
+#msg-container:empty::after {
+    content: 'Пока нет сообщений. Напишите первым.';
+    margin: auto;
+    color: #6d675f;
+    font-size: 13px;
+}
+
+.msg-my,
+.msg-other {
+    position: relative;
+    width: fit-content;
+    min-width: 84px;
+    max-width: min(64%, 620px);
+    padding: 7px 12px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.45;
+    transition: filter 0.15s ease;
+}
+
+.msg-my:hover,
+.msg-other:hover {
+    filter: brightness(1.06);
+}
+
+.msg-other {
+    margin-right: auto;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) var(--radius) 4px;
+}
+
+.msg-my {
+    margin-left: auto;
+    background-color: var(--bubble-my);
+    border: 1px solid var(--bubble-my-line);
+    border-radius: var(--radius) var(--radius) 4px var(--radius);
+}
+
+.msg-my h4,
+.msg-other h4 {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+}
+
+.msg-other h4 {
+    color: #c9a171;
+}
+
+.msg-my h4 {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.msg-my p,
+.msg-other p {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.msg-my span,
+.msg-other span {
+    align-self: flex-end;
+    margin-top: 1px;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    opacity: 0.5;
+}
+
+.msg-my.grouped,
+.msg-other.grouped {
+    margin-top: -5px;
+}
+
+.msg-my.grouped h4,
+.msg-other.grouped h4 {
+    display: none;
+}
+
+.msg-reply {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 9px 6px;
+    border-radius: 8px;
+    border-left: 2px solid rgba(255, 255, 255, 0.32);
+    background-color: rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+}
+
+.msg-my .msg-reply {
+    border-left-color: rgba(255, 236, 210, 0.45);
+}
+
+.msg-reply h5 {
+    font-size: 11px;
+    font-weight: 600;
+    color: #d8b98f;
+    line-height: 1.4;
+}
+
+.msg-reply p {
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    opacity: 0.7;
+}
+
+.msg-image {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+}
+
+/* Карточка файла: предпросмотр и кнопки */
+.msg-file {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+}
+
+.msg-file-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px;
+    min-width: 0;
+}
+
+.msg-file-media:empty {
+    display: none;
+}
+
+.msg-file-media .msg-image {
+    padding: 0;
+    border-radius: 6px;
+}
+
+.msg-video {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    border-radius: 6px;
+    background-color: #000;
+}
+
+.msg-audio {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+}
+
+.msg-file-icon {
+    font-size: 26px;
+    color: var(--accent);
+}
+
+.msg-file-ext {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.msg-file-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 6px 5px 9px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.msg-file-media + .msg-file-bar {
+    padding-top: 6px;
+}
+
+.msg-file-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.8;
+}
+
+#msg-container .msg-file-action {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background-color: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#msg-container .msg-file-action:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+}
+
+#msg-container p a {
+    color: #e8c9a1;
+    text-decoration: underline;
+    text-decoration-color: rgba(232, 201, 161, 0.4);
+    word-break: break-all;
+}
+
+#msg-container p a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Разделитель дат: линия с подписью по центру */
+.date-separator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 2px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: #7d766d;
+}
+
+.date-separator::before,
+.date-separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--line);
+}
+
+/* ------------------------------------------------------------------ */
+/* Нижняя панель                                                       */
+/* ------------------------------------------------------------------ */
+
+#bottom-area {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 18px 16px;
+    background-color: var(--bg);
+}
+
+#typing-indicator {
+    height: 0;
+    overflow: hidden;
+    font-size: 11.5px;
+    color: var(--muted);
+    transition: height 0.15s ease, opacity 0.15s ease;
+    opacity: 0;
+}
+
+#typing-indicator.visible {
+    height: 15px;
+    opacity: 1;
+}
+
+#footer {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 6px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#footer:focus-within {
+    border-color: #4b4034;
+    background-color: #1d1b18;
+}
+
+#message-input {
+    flex: 1;
+    min-height: 34px;
+    max-height: 120px;
+    padding: 7px 6px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    resize: none;
+}
+
+#message-input::placeholder {
+    color: #6d675f;
+}
+
+#attach-btn,
+#send-btn {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+#attach-btn {
+    background-color: transparent;
+    color: var(--muted);
+}
+
+#attach-btn:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+#send-btn {
+    background-color: var(--accent);
+    color: #241a10;
+}
+
+#send-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+#send-btn:active {
+    transform: scale(0.95);
+}
+
+/* ------------------------------------------------------------------ */
+/* Ответ и редактирование над полем ввода                              */
+/* ------------------------------------------------------------------ */
+
+#reply-preview-container,
+#edit-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 6px 6px 11px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+#edit-bar {
+    border-left-color: #8d7757;
+}
+
+#reply-preview-container > div,
+#edit-bar > div {
+    min-width: 0;
+    overflow: hidden;
+}
+
+#reply-preview-author {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #c9a171;
+}
+
+#edit-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #bfae94;
+}
+
+#reply-preview-text,
+#edit-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.65;
+    line-height: 1.5;
+}
+
+#reply-preview-container button,
+#edit-bar button {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#reply-preview-container button:hover,
+#edit-bar button:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Контекстное меню                                                    */
+/* ------------------------------------------------------------------ */
 
 @keyframes menuIn {
     from {
         opacity: 0;
-        transform: scale(0.95) translateY(-4px);
+        transform: scale(0.96) translateY(-4px);
     }
     to {
         opacity: 1;
@@ -18,111 +610,23 @@
     }
     to {
         opacity: 0;
-        transform: scale(0.95) translateY(-4px);
-    }
-}
-
-#header {
-    background-color: #1e1e1e;
-    /* border-bottom: 1px solid #2d2d2d; */
-    /* border-radius: 0 0 12px 12px; */
-    color: white;
-    padding: 12px;
-}
-
-#footer {
-    background-color: #1e1e1e;
-    /* border-top: 1px solid #2d2d2d; */
-    color: white;
-    padding: 12px;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 12px;
-}
-
-.msg-my {
-    color: white;
-    padding: 14px;
-    background-color: #836643;
-    width: fit-content;
-    min-width: 100px;
-    max-width: 65%;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-left: auto;
-    /* border: 1px solid #a38157; */
-    border-radius: 16px 0 16px 16px;
-}
-
-.msg-other {
-    color: white;
-    padding: 14px;
-    background-color: #1e1e1e;
-    width: fit-content;
-    min-width: 100px;
-    max-width: 65%;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-right: auto;
-    /* border: 1px solid #2d2d2d; */
-    border-radius: 0px 16px 16px 16px;
-}
-
-/* Стили для текста и времени внутри сообщений */
-.msg-my, .msg-other {
-    position: relative;
-    cursor: pointer;
-
-    p {
-        white-space: pre-wrap; /* Сохраняет абзацы и \n */
-        word-break: break-word; /* Переносит длинные слова */
-    }
-    
-    span {
-        font-size: 9pt;
-        opacity: 0.5;
-        align-self: flex-end;
-        margin-top: -2px;
-    }
-}
-
-.msg-reply {
-    overflow: hidden;
-    color: white;
-    padding: 10px;
-    background-color: color-mix(in srgb, #4e4e4e 20%, black 10%);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    /* border-left: 4px solid #ffffff; */
-    border-radius: 12px;
-
-    p {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        width: 100%;
+        transform: scale(0.96) translateY(-4px);
     }
 }
 
 .context-menu {
     position: absolute;
-    background-color: #2b2b2b;
-    /* border: 1px solid #3d3d3d; */
-    border-radius: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    z-index: 1000;
-    /* Удалили display: none;, чтобы анимация появления отрабатывала корректно */
-    display: flex; 
+    min-width: 168px;
+    padding: 5px;
+    display: flex;
     flex-direction: column;
-    min-width: 150px;
-    padding: 4px;
-    font-family: 'Inter';
-    transform-origin: top left; /* Чтобы масштабирование при появлении шло от точки клика */
-    animation: menuIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    background-color: #26231f;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    transform-origin: top left;
+    animation: menuIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .context-menu.closing {
@@ -130,172 +634,175 @@
 }
 
 .context-menu button {
-    background: transparent;
-    border: none;
-    color: white;
-    padding: 8px;
-    text-align: left;
-    border-radius: 18px;
-    cursor: pointer;
-    font-size: 13px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-family: 'Inter';
-    /* transition: 
-        padding 0.5s cubic-bezier(0.075, 0.82, 0.165, 1), 
-        background 0.1s ease; */
+    gap: 9px;
+    padding: 8px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.1s ease;
 }
 
 .context-menu button:hover {
-    background-color: #3d3d3d;
-    /* padding: 8px 8px 8px 12px; */
-    /* transition:
-        padding 0.5s cubic-bezier(0.075, 0.82, 0.165, 1),
-        background 0.1s ease; */
+    background-color: #332f2a;
 }
 
-.context-menu button:active {
-    background-color: #836643;
-    padding: 8px;
-    transition:
-        padding 0.5s cubic-bezier(0.075, 0.82, 0.165, 1),
-        background 0.1s ease;
+.context-menu button i {
+    font-size: 15px;
+    color: var(--muted);
 }
 
-/* Блок отображения текущего ответа над полем ввода */
-#reply-preview-container {
-    display: none;
-    background-color: #252525;
-    border-left: 4px solid #836643;
-    padding: 6px 12px;
-    /* margin: 0 12px 6px 12px; */
-    border-radius: 8px;
-    font-size: 12px;
-    color: white;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'Inter';
+.context-menu button.danger {
+    color: var(--danger);
 }
 
-#reply-preview-container button {
-    background: none;
-    border: none;
-    color: #aaa;
-    cursor: pointer;
-    font-size: 24px;
-}
-#reply-preview-container button:hover {
-    color: white;
+.context-menu button.danger i {
+    color: var(--danger);
 }
 
-*::-webkit-scrollbar {
-    width: 4px;
+/* ------------------------------------------------------------------ */
+/* Уведомление                                                         */
+/* ------------------------------------------------------------------ */
+
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    z-index: 2000;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background-color: #2a2723;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-*::-webkit-scrollbar-track {
-    /* background: #1e1e1e; */
-    background: transparent;
+#toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
-*::-webkit-scrollbar-thumb {
-    background: #836643;
-    border-radius: 8px;
-    border: 7px solid transparent; /* Создает отступы вокруг ползунка, делая его тоньше */
-}
+/* ------------------------------------------------------------------ */
+/* Обновление                                                          */
+/* ------------------------------------------------------------------ */
 
-/* Отдельный селектор для наведения в чистом CSS */
-
-textarea::-webkit-scrollbar {
-    display: none;
-}
-
-/* Кнопка/баннер обновления в шапке */
 #update-banner {
     display: none;
-    /* display: flex; */
-    background-color: #836643;
-    color: white;
-    padding: 8px 8px 8px 14px;
-    margin: 8px;
-    font-size: 13px;
     align-items: center;
     justify-content: space-between;
-    /* border-bottom: 1px solid #a38157; */
-    border-radius: 14px;
-    animation: menuIn 0.2s ease forwards;
+    gap: 12px;
+    margin: 10px 18px 0;
+    padding: 7px 7px 7px 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 12px;
+    font-size: 13px;
     cursor: pointer;
 }
 
-/* #update-banner:hover {
-    background-color: #94744d;
-} */
-
 #update-banner button {
-    background: #1e1e1e;
-    border: none;
-    color: white;
+    flex: 0 0 auto;
     padding: 6px 12px;
+    border: none;
     border-radius: 8px;
+    background-color: var(--accent);
+    color: #241a10;
+    font-size: 12.5px;
+    font-weight: 500;
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 400;
-    font-family: 'Inter';
 }
 
 #update-banner button:hover {
-    background: #2d2d2d;
+    background-color: var(--accent-hover);
 }
 
-/* --- Стили прогрессбара в стиле Windows 11 --- */
 #update-progress-container {
-    display: none; /* Показывать при скачивании/обновлении */
+    display: none;
     flex-direction: column;
     gap: 6px;
-    padding: 10px 12px;
-    background-color: #252525;
-    border-top: 1px solid #2d2d2d;
-    font-family: 'Inter', sans-serif;
-    color: white;
-    font-size: 13px;
-    animation: menuIn 0.2s ease forwards;
+    margin: 10px 18px 0;
+    padding: 10px 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 12.5px;
 }
 
 .update-progress-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    opacity: 0.9;
+    color: var(--muted);
 }
 
-/* Сам трек прогрессбара в стиле Win 11 (тонкий, скругленный) */
 .win11-progressbar {
+    position: relative;
     width: 100%;
     height: 4px;
-    background-color: #3d3d3d;
     border-radius: 999px;
+    background-color: #322e29;
     overflow: hidden;
-    position: relative;
 }
 
-/* Двигающаяся шкала (используем ваш фирменный коричневый/акцентный цвет #836643) */
 .win11-progress-fill {
     width: 0%;
     height: 100%;
-    background-color: #836643;
     border-radius: 999px;
-    transition: width 0.1s ease-out; /* Плавное заполнение */
+    background-color: var(--accent);
+    transition: width 0.1s ease-out;
 }
 
-/* Индикатор неопределенного прогресса (если точный процент неизвестен — бегущая полоска в стиле Win11) */
 .win11-progressbar.indeterminate .win11-progress-fill {
-    width: 30%;
     position: absolute;
-    background: linear-gradient(90deg, transparent, #a38157, transparent);
+    width: 30%;
+    background: linear-gradient(90deg, transparent, var(--accent-hover), transparent);
     animation: win11Indeterminate 1.5s infinite linear;
 }
 
 @keyframes win11Indeterminate {
-    0% { left: -30%; }
-    100% { left: 100%; }
+    0% {
+        left: -30%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Прокрутка                                                           */
+/* ------------------------------------------------------------------ */
+
+*::-webkit-scrollbar {
+    width: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+textarea::-webkit-scrollbar {
+    width: 0;
 }

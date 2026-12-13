@@ -3,60 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="../Assets/style.css">
     <title>Вход в TapoChat</title>
+    <link rel="stylesheet" href="../Assets/style.css">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --bg: #131211;
+            --surface: #1a1816;
+            --surface-2: #232120;
+            --line: #2b2823;
+            --text: #ece7df;
+            --muted: #948d83;
+            --accent: #b5834f;
+        }
+
         * {
-            font-family: 'Google Sans';
-        }
-
-        @keyframes appear-pc {
-            0% { transform: translateX(-80px); filter: blur(10px); opacity: 0; }
-            100% { transform: translateX(0px); opacity: 1; }
-        }
-
-        @keyframes appear-tablet {
-            0% { transform: translateY(40px); filter: blur(10px); opacity: 0; }
-            100% { transform: translateX(0px); opacity: 1; }
-        }
-
-        @keyframes appear {
-            0% { transform: scale(90%); filter: blur(10px); opacity: 0; }
-            100% { opacity: 1; }
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Google Sans';
-            background: url(../Assets/images/login-image.jpg);
+            background-image:
+                linear-gradient(90deg, rgba(13, 12, 11, 0.94) 0%, rgba(13, 12, 11, 0.72) 42%, rgba(13, 12, 11, 0.18) 78%),
+                url(../Assets/images/login-image.jpg);
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
         }
 
-        @media (max-width: 600px) {
-            .modal {
-                width: 100%;
-                margin: 5%;
-                /* animation: appear 0.5s; */
+        .modal-frame {
+            padding: 24px;
+        }
+
+        @keyframes card-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        /* @media (min-width: 600px) {
+        .modal {
+            width: 352px;
+            min-width: 0;
+            min-height: 0;
+            gap: 15px;
+            padding: 24px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background-color: var(--surface);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            animation: card-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+        }
+
+        .brand-mark {
+            flex: 0 0 auto;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background-color: rgba(181, 131, 79, 0.14);
+            color: var(--accent);
+        }
+
+        .card-titles {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            min-width: 0;
+        }
+
+        .modal h2 {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .card-sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .icon-btn {
+            margin-left: auto;
+            flex: 0 0 auto;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background-color: var(--surface-2);
+            color: var(--muted);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background-color: #2f2b26;
+            color: var(--text);
+        }
+
+        .icon-btn:active {
+            background-color: #38332d;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .field label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .modal input[type="text"],
+        .modal input[type="password"] {
+            width: 100%;
+            height: 40px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background-color: #141311;
+            color: var(--text);
+            font-size: 13.5px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .modal input[type="text"]::placeholder,
+        .modal input[type="password"]::placeholder {
+            color: #6d675f;
+        }
+
+        .modal input[type="text"]:focus,
+        .modal input[type="password"]:focus {
+            background-color: #171513;
+            border-color: #6b563c;
+            box-shadow: 0 0 0 3px rgba(181, 131, 79, 0.12);
+            outline: none;
+        }
+
+        .form-error {
+            display: none;
+            width: 100%;
+            margin-top: -4px;
+            color: #e0776b;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        button.accent {
+            width: 100%;
+            height: 42px;
+            padding: 0;
+            margin-top: 3px;
+            border: none;
+            border-radius: 10px;
+            background-color: #e9e1d3;
+            color: #241a10;
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        button.accent:hover {
+            background-color: #f4eee4;
+        }
+
+        button.accent:active {
+            transform: scale(0.99);
+            background-color: #ddd4c4;
+        }
+
+        button.accent:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        @media (max-width: 480px) {
             .modal {
-                
+                width: 100%;
             }
-        } */
+        }
 
         @media (min-width: 1200px) {
             .modal-frame {
                 justify-content: flex-start;
-            }
-            .modal {
-                margin-left: 5%;
-                align-items: flex-start;
-                /* animation: appear-pc 0.5s; */
+                padding-left: 7%;
             }
         }
     </style>
@@ -64,47 +221,58 @@
 <body>
     <div class="modal-frame">
         <div class="modal" id="login" style="display: flex;">
-            <div style="display: flex; flex-direction: row; align-items: center; gap: 12px; width: 100%;">
-                <h2>TapoChat</h2>
-                <button class="rounded" style="margin-left: auto;" id="btn-create-acc">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus-icon lucide-user-plus"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+            <div class="card-head">
+                <div class="brand-mark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8"/><path d="M8 13h5"/><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
+                </div>
+                <div class="card-titles">
+                    <h2>TapoChat</h2>
+                    <p class="card-sub">Вход в аккаунт</p>
+                </div>
+                <button class="icon-btn" id="btn-create-acc" title="Создать аккаунт">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
                 </button>
             </div>
-            <div style="display: flex; flex-direction: column; width: 100%; gap: 8px;">
-                <p style="color: gray;">Логин</p>
-                <input type="text" id="login-username">
-            </div>
-            <div style="display: flex; flex-direction: column; width: 100%; gap: 8px;">
-                <p style="color: gray;">Пароль</p>
-                <input type="password" id="login-password">
-            </div>
-            <br>
-            <button class="accent" style="width: 100%;" onclick="System.QueryLogin(document.getElementById('login-username').value, document.getElementById('login-password').value)">Войти</button>
-        </div>
-        <div class="modal" id="auth" style="display: none;">
-            <div style="display: flex; flex-direction: row; align-items: center; gap: 12px; width: 100%;">
-                <button class="rounded" id="btn-login-acc">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-                </button>
-                <h2>Создать аккаунт</h2>
-            </div>
-            <div style="display: flex; flex-direction: column; width: 100%; gap: 8px;">
-                <p style="color: gray;">Логин</p>
-                <input type="text" id="reg-username">
-            </div>
-            <div style="display: flex; flex-direction: column; width: 100%; gap: 8px;">
-                <p style="color: gray;">Отображаемое имя</p>
-                <input type="text" id="reg-displayname">
-            </div>
-            <div style="display: flex; flex-direction: column; width: 100%; gap: 8px;">
-                <p style="color: gray;">Пароль</p>
-                <input type="password" id="reg-password">
-            </div>
-            <br>
-            <button class="accent" style="width: 100%;" onclick="System.QueryRegister(document.getElementById('reg-username').value, document.getElementById('reg-displayname').value, document.getElementById('reg-password').value)">Создать аккаунт</button>
-        </div>
-        <div>
 
+            <div class="field">
+                <label for="login-username">Логин</label>
+                <input type="text" id="login-username" maxlength="32" autocomplete="off" placeholder="Ваш логин">
+            </div>
+            <div class="field">
+                <label for="login-password">Пароль</label>
+                <input type="password" id="login-password" maxlength="128" placeholder="Ваш пароль">
+            </div>
+
+            <p class="form-error" id="login-error"></p>
+            <button class="accent" id="btn-login">Войти</button>
+        </div>
+
+        <div class="modal" id="auth" style="display: none;">
+            <div class="card-head">
+                <button class="icon-btn" id="btn-login-acc" title="Назад" style="margin-left: 0;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                </button>
+                <div class="card-titles">
+                    <h2>Создать аккаунт</h2>
+                    <p class="card-sub">Новый профиль в TapoChat</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="reg-username">Логин</label>
+                <input type="text" id="reg-username" maxlength="32" autocomplete="off" placeholder="Придумайте логин">
+            </div>
+            <div class="field">
+                <label for="reg-displayname">Отображаемое имя</label>
+                <input type="text" id="reg-displayname" maxlength="32" autocomplete="off" placeholder="Как вас видеть в чате">
+            </div>
+            <div class="field">
+                <label for="reg-password">Пароль</label>
+                <input type="password" id="reg-password" maxlength="128" placeholder="Минимум 6 символов">
+            </div>
+
+            <p class="form-error" id="reg-error"></p>
+            <button class="accent" id="btn-register">Создать аккаунт</button>
         </div>
     </div>
     <script>
@@ -115,20 +283,84 @@
             document.getElementById('btn-create-acc').addEventListener('click', () => {
                 login.style.display = 'none';
                 auth.style.display = 'flex';
+                document.getElementById('reg-username').focus();
             });
+
             document.getElementById('btn-login-acc').addEventListener('click', () => {
                 login.style.display = 'flex';
                 auth.style.display = 'none';
+                document.getElementById('login-username').focus();
             });
-        })
 
-        function PlayNotification() {
-            const audio = new Audio('../Assets/Sounds/notification.mp3');
-            audio.volume = 0.4;
-            audio.play().catch((e) => {
-                console.log(`Ошибка воспроизведения звука: ${e}`)
+            const loginError = document.getElementById('login-error');
+            const regError = document.getElementById('reg-error');
+            const loginBtn = document.getElementById('btn-login');
+            const registerBtn = document.getElementById('btn-register');
+
+            function setError(el, text) {
+                if (!text) {
+                    el.textContent = '';
+                    el.classList.remove('visible');
+                    return;
+                }
+                el.textContent = text;
+                el.classList.add('visible');
+            }
+
+            async function doLogin() {
+                setError(loginError, '');
+                loginBtn.disabled = true;
+
+                try {
+                    const result = await window.System.QueryLogin(
+                        document.getElementById('login-username').value,
+                        document.getElementById('login-password').value
+                    );
+                    if (result && result.success === false) {
+                        setError(loginError, result.error || 'Не удалось войти.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    setError(loginError, 'Ошибка приложения.');
+                } finally {
+                    loginBtn.disabled = false;
+                }
+            }
+
+            async function doRegister() {
+                setError(regError, '');
+                registerBtn.disabled = true;
+
+                try {
+                    const result = await window.System.QueryRegister(
+                        document.getElementById('reg-username').value,
+                        document.getElementById('reg-displayname').value,
+                        document.getElementById('reg-password').value
+                    );
+                    if (result && result.success === false) {
+                        setError(regError, result.error || 'Не удалось создать аккаунт.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    setError(regError, 'Ошибка приложения.');
+                } finally {
+                    registerBtn.disabled = false;
+                }
+            }
+
+            loginBtn.addEventListener('click', doLogin);
+            registerBtn.addEventListener('click', doRegister);
+
+            document.getElementById('login-password').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') doLogin();
             });
-        }
+
+            document.getElementById('reg-password').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') doRegister();
+            });
+
+            document.getElementById('login-username').focus();
+        });
     </script>
 </body>
 </html>
